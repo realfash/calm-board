@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Calm Board</title>
+  <link rel="stylesheet" href="./panel.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="top" id="top">
+      <div class="brand">
+        <h1>Calm Board</h1>
+        <span class="board-dot" id="board-dot" role="img"></span>
+      </div>
+      <label class="search" id="search" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input id="search-input" type="search" autocomplete="off" spellcheck="false" />
+      </label>
+      <div class="top-actions">
+        <button type="button" class="icon-button" id="search-toggle" aria-controls="search" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        </button>
+        <button type="button" class="icon-button" id="mark-all" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m17 6-10 10-4-4m19-2-7 7-2-2"/></svg>
+        </button>
+        <button type="button" class="icon-button" id="refresh">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7a9 9 0 0 0-15-2l-2 3m18-4v5h-5M4 17a9 9 0 0 0 15 2l2-3M3 20v-5h5"/></svg>
+        </button>
+      </div>
+    </header>
+    <div id="filters" class="filters" role="tablist"></div>
+    <main class="list" id="list" role="tabpanel" tabindex="0" aria-busy="true">
+      <p class="empty">Loading board…</p>
+    </main>
+    <div class="notice" id="notice" role="status" hidden></div>
+    <footer class="footer">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>
+      <span id="automation"></span>
+      <span id="limited" role="img" hidden>!</span>
+    </footer>
+  </div>
+  <script type="module" src="./panel.ts"></script>
+</body>
+</html>

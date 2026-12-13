@@ -1,0 +1,35 @@
+{
+  "manifestVersion": 2,
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "id": "calm-board",
+  "name": "Calm Board",
+  "version": "1.0.0",
+  "description": "A calm, Linear-inspired sidebar task board for all your Orca workspaces, live agents, and scheduled automations.",
+  "author": { "name": "realfash", "url": "https://github.com/realfash" },
+  "repository": "https://github.com/realfash/calm-board",
+  "license": "MIT",
+  "engines": { "orca": ">=1.4.291" },
+  "main": "src/main.ts",
+  "capabilities": [
+    { "kind": "workspace:read" },
+    { "kind": "workspace:write" },
+    { "kind": "agent:read" },
+    { "kind": "automation:read" },
+    { "kind": "storage:own" }
+  ],
+  "contributes": {
+    "panels": [
+      { "id": "board", "title": "Calm Board", "icon": "layers", "entry": "src/panel.html", "ui": "html", "whenHidden": "keep" }
+    ],
+    "events": [
+      { "on": "agent.status.changed" },
+      { "on": "workspace.changed" },
+      { "on": "workspace.created" },
+      { "on": "workspace.removed" }
+    ],
+    "statusBarItems": [
+      { "id": "calm-status", "text": "Board", "icon": "layers", "tone": "neutral", "tooltip": "Calm Board — Workspace & Agent Overview" }
+    ]
+  }
+}
