@@ -9,6 +9,11 @@
   "author": { "name": "realfash", "url": "https://github.com/realfash" },
   "repository": "https://github.com/realfash/calm-board",
   "license": "MIT",
+  "icon": "assets/icon.png",
+  "cover": {
+    "path": "assets/cover.jpg",
+    "alt": "Calm Board dark-mode minimalist sidebar task board preview"
+  },
   "engines": { "orca": ">=1.4.291" },
   "main": "src/main.ts",
   "capabilities": [
